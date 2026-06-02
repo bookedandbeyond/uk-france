@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booked & Beyond — Workflow Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --warm-slate: #2E2030;
+    --cherry: #CC3860;
+    --dusty-rose: #F4E2EC;
+    --blush-white: #FCF8FA;
+    --cherry-light: rgba(204,56,96,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--blush-white);
+    color: var(--warm-slate);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--warm-slate);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 1.5rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-amp {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--cherry);
+    line-height: 1;
+  }
+
+  .logo-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(244,226,236,0.25);
+  }
+
+  .logo-words {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .logo-booked {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.45em;
+    color: var(--dusty-rose);
+    line-height: 1.15;
+  }
+
+  .logo-rule {
+    height: 1px;
+    background: var(--cherry);
+    margin: 2px 0;
+  }
+
+  .logo-beyond {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    font-size: 0.8rem;
+    letter-spacing: 0.45em;
+    color: var(--dusty-rose);
+    line-height: 1.15;
+  }
+
+  .nav-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244,226,236,0.45);
+    margin-left: auto;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--warm-slate);
+    color: var(--dusty-rose);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '&';
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 28rem;
+    color: rgba(204,56,96,0.06);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.07em;
+    color: var(--dusty-rose);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+
+  .hero h1 .amp {
+    color: var(--cherry);
+  }
+
+  .hero-sub {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    color: rgba(244,226,236,0.65);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    position: relative;
+  }
+
+  .hero-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--cherry);
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* NOTICE BANNER */
+  .notice {
+    background: var(--cherry-light);
+    border-left: 3px solid var(--cherry);
+    margin: 2.5rem auto;
+    max-width: 860px;
+    padding: 1.1rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .notice-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    margin-bottom: 0.4rem;
+  }
+
+  .notice p {
+    font-size: 0.92rem;
+    color: var(--warm-slate);
+    line-height: 1.65;
+  }
+
+  .notice p + p {
+    margin-top: 0.5rem;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.07em;
+    color: var(--warm-slate);
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(46,32,48,0.1);
+  }
+
+  /* WORKFLOW CARDS */
+  .workflow-card {
+    background: white;
+    border: 1px solid rgba(46,32,48,0.1);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .workflow-card:hover {
+    box-shadow: 0 8px 32px rgba(46,32,48,0.1);
+  }
+
+  .card-header {
+    background: var(--warm-slate);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .card-flag {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .card-title-wrap { flex: 1; }
+
+  .card-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--dusty-rose);
+    line-height: 1.2;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: rgba(204,56,96,0.25);
+    color: var(--cherry);
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 5px;
+  }
+
+  .card-body {
+    padding: 1.5rem 1.75rem;
+  }
+
+  /* AUTOMATIONS TABLE */
+  .automations-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(46,32,48,0.45);
+    margin-bottom: 0.75rem;
+  }
+
+  .automation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgba(46,32,48,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .automation-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(46,32,48,0.06);
+    gap: 1rem;
+  }
+
+  .automation-row:last-child { border-bottom: none; }
+  .automation-row:nth-child(even) { background: rgba(252,248,250,0.8); }
+
+  .auto-name {
+    font-size: 0.88rem;
+    color: var(--warm-slate);
+    font-weight: 400;
+  }
+
+  .auto-trigger {
+    font-size: 0.75rem;
+    color: rgba(46,32,48,0.5);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* STATUS DOTS */
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .status-active { background: #3BB379; }
+  .status-inactive { background: rgba(46,32,48,0.2); }
+
+  /* SAMPLE EMAILS */
+  .email-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    .email-grid { grid-template-columns: 1fr; }
+  }
+
+  .email-card {
+    background: white;
+    border: 1px solid rgba(46,32,48,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .email-card-top {
+    background: var(--dusty-rose);
+    padding: 1rem 1.25rem;
+  }
+
+  .email-type {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    margin-bottom: 0.3rem;
+  }
+
+  .email-subject {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--warm-slate);
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  .email-card-body {
+    padding: 1rem 1.25rem;
+  }
+
+  .email-meta {
+    font-size: 0.78rem;
+    color: rgba(46,32,48,0.5);
+    margin-bottom: 0.65rem;
+  }
+
+  .email-meta span {
+    display: inline-block;
+    background: rgba(46,32,48,0.06);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+
+  .email-highlights {
+    list-style: none;
+    padding: 0;
+  }
+
+  .email-highlights li {
+    font-size: 0.82rem;
+    color: rgba(46,32,48,0.75);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .email-highlights li::before {
+    content: '—';
+    color: var(--cherry);
+    position: absolute;
+    left: 0;
+    font-size: 0.7rem;
+    top: 4px;
+  }
+
+  /* TASKS SECTION */
+  .tasks-box {
+    background: rgba(244,226,236,0.35);
+    border: 1px solid rgba(204,56,96,0.15);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .tasks-title {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    margin-bottom: 0.65rem;
+  }
+
+  .task-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--warm-slate);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(46,32,48,0.06);
+    gap: 1rem;
+  }
+
+  .task-item:last-child { border-bottom: none; }
+
+  .task-due {
+    font-size: 0.78rem;
+    color: rgba(46,32,48,0.45);
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-slate);
+    color: rgba(244,226,236,0.45);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+  }
+
+  footer strong {
+    color: var(--cherry);
+    font-weight: 400;
+  }
+
+  .section-gap { margin-top: 3.5rem; }
+
+  .cherry-rule {
+    width: 32px;
+    height: 2px;
+    background: var(--cherry);
+    margin-bottom: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo" aria-label="Booked and Beyond home">
+    <span class="logo-amp">&</span>
+    <div class="logo-divider"></div>
+    <div class="logo-words">
+      <span class="logo-booked">BOOKED</span>
+      <div class="logo-rule"></div>
+      <span class="logo-beyond">BEYOND</span>
+    </div>
+  </a>
+  <span class="nav-label">Workflow Library</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Tools · Workflows · Training</p>
+  <h1>WORKFLOW <span class="amp">&</span> AUTOMATION<br>LIBRARY</h1>
+  <p class="hero-sub">Pre-built destination workflows to streamline your client communication — from booking to boarding.</p>
+  <div class="hero-rule"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HOW IT WORKS NOTICE -->
+  <div class="notice">
+    <div class="notice-label">Important — How Triggers Work</div>
+    <p>All automation triggers in these workflows are set relative to the <strong>trip start date</strong> by default (e.g., "150 days before trip starts"). This gives you a ready-to-go cadence right out of the box.</p>
+    <p>Once a workflow is applied to a trip, you can modify individual automation triggers to be based on the <strong>date the automation was added</strong> instead — allowing you to build a custom email cadence tailored to when your client actually booked. Choose the timing approach that best fits your client's departure timeline.</p>
+  </div>
+
+  <!-- AUTO-APPLY NOTE -->
+  <div class="notice" style="margin-top: 0; border-left-color: var(--warm-slate); background: rgba(46,32,48,0.05);">
+    <div class="notice-label" style="color: var(--warm-slate);">Auto-Apply Settings</div>
+    <p>These workflows are configured to <strong>auto-apply</strong> when a trip tag is added in your CRM. The <strong>United Kingdom</strong> workflow triggers on the <code style="background:rgba(46,32,48,0.08); padding:1px 6px; border-radius:4px; font-size:0.85em;">uk</code> tag, and the <strong>France</strong> workflow triggers on the <code style="background:rgba(46,32,48,0.08); padding:1px 6px; border-radius:4px; font-size:0.85em;">france</code> tag. Add the appropriate tag to any trip to kick off the full automation sequence automatically.</p>
+  </div>
+
+  <!-- ===== UNITED KINGDOM WORKFLOW ===== -->
+  <div class="section-gap">
+    <div class="cherry-rule"></div>
+    <p class="section-eyebrow">Destination Workflow</p>
+    <h2 class="section-title">United Kingdom</h2>
+  </div>
+
+  <div class="workflow-card">
+    <div class="card-header">
+      <span class="card-flag">🇬🇧</span>
+      <div class="card-title-wrap">
+        <div class="card-title">UNITED KINGDOM</div>
+        <span class="card-tag">Auto-applies on tag: uk</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="tasks-box">
+        <div class="tasks-title">Tasks (Assigned to You)</div>
+        <div class="task-item">
+          <span>Schedule send visa/eta email</span>
+          <span class="task-due">7 days after task creation</span>
+        </div>
+        <div class="task-item">
+          <span>Adjust &amp; activate automation timings</span>
+          <span class="task-due">10 days after task creation</span>
+        </div>
+      </div>
+
+      <div class="automations-label">Automation Sequence — 11 emails triggered relative to trip start date</div>
+      <div class="automation-list">
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>UK Must See/Do</span>
+          <span class="auto-trigger">150 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>London Must See/Do</span>
+          <span class="auto-trigger">150 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>Scotland Must See/Do</span>
+          <span class="auto-trigger">150 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-active"></span>Packing List</span>
+          <span class="auto-trigger">120 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>ETA Requirement</span>
+          <span class="auto-trigger">60 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>United Kingdom Transportation</span>
+          <span class="auto-trigger">40 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-active"></span>Money Tips – UK</span>
+          <span class="auto-trigger">34 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>United Kingdom Inspiration (w/ Amazon affiliate links)</span>
+          <span class="auto-trigger">30 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>London Inspiration</span>
+          <span class="auto-trigger">30 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>Scotland Inspiration</span>
+          <span class="auto-trigger">30 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-active"></span>UK VAT Notice</span>
+          <span class="auto-trigger">10 days before</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== FRANCE WORKFLOW ===== -->
+  <div class="section-gap">
+    <div class="cherry-rule"></div>
+    <p class="section-eyebrow">Destination Workflow</p>
+    <h2 class="section-title">France (incl. French Riviera &amp; Monaco)</h2>
+  </div>
+
+  <div class="workflow-card">
+    <div class="card-header">
+      <span class="card-flag">🇫🇷</span>
+      <div class="card-title-wrap">
+        <div class="card-title">FRANCE · FRENCH RIVIERA · MONACO</div>
+        <span class="card-tag">Auto-applies on tag: france</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="tasks-box">
+        <div class="tasks-title">Tasks (Assigned to You)</div>
+        <div class="task-item">
+          <span>Schedule send visa/eta email</span>
+          <span class="task-due">7 days after task creation</span>
+        </div>
+        <div class="task-item">
+          <span>Adjust &amp; activate automation timings</span>
+          <span class="task-due">10 days after task creation</span>
+        </div>
+      </div>
+
+      <div class="automations-label">Automation Sequence — 12 emails triggered relative to trip start date</div>
+      <div class="automation-list">
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>Monaco Must See/Do</span>
+          <span class="auto-trigger">150 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>French Riviera Must See/Do</span>
+          <span class="auto-trigger">150 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>Paris Must See &amp; Do</span>
+          <span class="auto-trigger">150 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>France Must See &amp; Do</span>
+          <span class="auto-trigger">150 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-active"></span>Packing List</span>
+          <span class="auto-trigger">120 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>ETIAS Requirement (create when launched)</span>
+          <span class="auto-trigger">60 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>France Transportation</span>
+          <span class="auto-trigger">40 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>Money Tips Paris</span>
+          <span class="auto-trigger">34 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>Monaco Inspiration</span>
+          <span class="auto-trigger">30 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>French Riviera Inspiration</span>
+          <span class="auto-trigger">30 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>Paris Inspiration</span>
+          <span class="auto-trigger">30 days before</span>
+        </div>
+        <div class="automation-row">
+          <span class="auto-name"><span class="status-dot status-inactive"></span>France Inspiration</span>
+          <span class="auto-trigger">30 days before</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SAMPLE EMAILS ===== -->
+  <div class="section-gap">
+    <div class="cherry-rule"></div>
+    <p class="section-eyebrow">Sample Emails</p>
+    <h2 class="section-title">What Your Clients Receive</h2>
+  </div>
+
+  <div class="email-grid">
+
+    <div class="email-card">
+      <div class="email-card-top">
+        <div class="email-type">UK · 120 days before · Packing</div>
+        <div class="email-subject">Your UK Packing Guide: What I Always Recommend</div>
+      </div>
+      <div class="email-card-body">
+        <div class="email-meta">
+          <span>All Travelers on Trip</span>
+          <span>Sent individually</span>
+        </div>
+        <ul class="email-highlights">
+          <li>Travel must-haves: adapter/converter, power bank, RFID wallet</li>
+          <li>Money matters: no-fee credit card, GBP cash tips</li>
+          <li>Clothing: walking shoes, layers, daypack</li>
+          <li>Extras: packing cubes, Wine Angels, bug spray, travel fan</li>
+          <li>Dress code reminder for churches & cathedrals</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-card-top">
+        <div class="email-type">UK · 40 days before · Transportation</div>
+        <div class="email-subject">UK Travel Tips: Trains, Tubes &amp; Getting Around</div>
+      </div>
+      <div class="email-card-body">
+        <div class="email-meta">
+          <span>All Travelers on Trip</span>
+          <span>Sent individually</span>
+        </div>
+        <ul class="email-highlights">
+          <li>London Tube: tap-to-pay, TfL Go app, rush hour guidance</li>
+          <li>Buses: double-decker tips, best seat for sightseeing</li>
+          <li>Trains & day trips: Trainline app, book early advice</li>
+          <li>Local notes: left-side driving, pub ordering etiquette</li>
+          <li>Weather, packing light, power outlet reminders</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LEGEND -->
+  <div style="display:flex; align-items:center; gap: 1.5rem; padding: 1rem 1.25rem; background: white; border:1px solid rgba(46,32,48,0.08); border-radius:8px; margin-bottom:1rem;">
+    <span style="font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(46,32,48,0.4); font-weight:400;">Automation Status</span>
+    <span style="font-size:0.82rem; color:rgba(46,32,48,0.65);"><span class="status-dot status-active"></span>Active</span>
+    <span style="font-size:0.82rem; color:rgba(46,32,48,0.65);"><span class="status-dot status-inactive"></span>Inactive — activate after applying to trip</span>
+  </div>
+
+</main>
+
+<footer>
+  <p><strong>BOOKED &amp; BEYOND</strong> · Tools · Workflows · Training · <a href="https://bookedandbeyond.com" style="color: rgba(244,226,236,0.45); text-decoration:none;">bookedandbeyond.com</a></p>
+  <p style="margin-top:0.5rem; font-size:0.7rem;">Brand Guide v1.0 · Workflow Library</p>
+</footer>
+
+</body>
+</html>
