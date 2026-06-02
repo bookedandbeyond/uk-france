@@ -517,6 +517,7 @@
     <div class="notice-label">Important — How Triggers Work</div>
     <p>All automation triggers in these workflows are set relative to the <strong>trip start date</strong> by default (e.g., "150 days before trip starts"). This gives you a ready-to-go cadence right out of the box.</p>
     <p>Once a workflow is applied to a trip, you can modify individual automation triggers to be based on the <strong>date the automation was added</strong> instead — allowing you to build a custom email cadence tailored to when your client actually booked. Choose the timing approach that best fits your client's departure timeline.</p>
+    <p>Many automations are destination-specific (e.g., Scotland, London, Monaco, French Riviera, Paris). <strong>You'll need to activate only the emails relevant to where your client is actually traveling.</strong> For example, if your client is visiting London and Scotland but not taking a day trip elsewhere, activate only those automations and leave the others inactive.</p>
   </div>
 
   <!-- AUTO-APPLY NOTE -->
@@ -741,10 +742,10 @@
   </div>
 
   <!-- LEGEND -->
-  <div style="display:flex; align-items:center; gap: 1.5rem; padding: 1rem 1.25rem; background: white; border:1px solid rgba(46,32,48,0.08); border-radius:8px; margin-bottom:1rem;">
-    <span style="font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(46,32,48,0.4); font-weight:400;">Automation Status</span>
-    <span style="font-size:0.82rem; color:rgba(46,32,48,0.65);"><span class="status-dot status-active"></span>Active</span>
-    <span style="font-size:0.82rem; color:rgba(46,32,48,0.65);"><span class="status-dot status-inactive"></span>Inactive — activate after applying to trip</span>
+  <div style="display:flex; align-items:center; gap: 1.5rem; padding: 1rem 1.25rem; background: white; border:1px solid rgba(46,32,48,0.08); border-radius:8px; margin-bottom:1rem; flex-wrap:wrap;">
+    <span style="font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(46,32,48,0.4); font-weight:400;">Automation Status Key</span>
+    <span style="font-size:0.82rem; color:rgba(46,32,48,0.65);"><span class="status-dot status-active"></span><strong style="font-weight:500; color:var(--warm-slate);">Green = Active</strong> — running as-is</span>
+    <span style="font-size:0.82rem; color:rgba(46,32,48,0.65);"><span class="status-dot status-inactive"></span><strong style="font-weight:500; color:var(--warm-slate);">Gray = Inactive</strong> — must be activated after applying to trip</span>
   </div>
 
 </main>
